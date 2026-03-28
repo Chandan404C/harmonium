@@ -1,0 +1,317 @@
+:root {
+    --wood-dark: #2c160c;
+    --wood-light: #522915;
+    --wood-highlight: #854929;
+    --wood-border: #140904;
+    --ivory-key: #fdfaf0;
+    --ivory-key-shadow: #d1cbb0;
+    --ebony-key: #111;
+    --ebony-key-shadow: #000;
+    --gold: #d4cf8a;
+    --gold-glow: rgba(212, 207, 138, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0f1013;
+    background-image: radial-gradient(circle at center, #1c1d22 0%, #08080a 100%);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+}
+
+.app-container {
+    perspective: 1000px;
+    padding: 20px;
+}
+
+.harmonium-body {
+    background: linear-gradient(135deg, var(--wood-light) 0%, var(--wood-dark) 40%, #1c0e08 100%);
+    border: 10px solid var(--wood-border);
+    border-radius: 12px;
+    padding: 30px 40px;
+    box-shadow: 
+        0 30px 60px rgba(0,0,0,0.8),
+        inset 0 0 20px rgba(0,0,0,0.8),
+        inset 1px 1px 4px var(--wood-highlight);
+    position: relative;
+    max-width: 1000px;
+}
+
+.harmonium-texture {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.15;
+    background-image: repeating-linear-gradient(
+        45deg, 
+        rgba(0,0,0,0.2) 0px, 
+        rgba(0,0,0,0.2) 2px, 
+        transparent 2px, 
+        transparent 8px
+    ),
+    repeating-linear-gradient(
+        -45deg, 
+        rgba(255,255,255,0.1) 0px, 
+        rgba(255,255,255,0.1) 1px, 
+        transparent 1px, 
+        transparent 4px
+    );
+    pointer-events: none;
+    border-radius: 8px;
+}
+
+.harmonium-header {
+    text-align: center;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 2;
+}
+
+.harmonium-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    color: var(--gold);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8), 0 0 10px var(--gold-glow);
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.harmonium-header h1 span {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.harmonium-header p {
+    color: #ccc;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+.controls-container {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.4);
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.volume-control label {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input[type=range] {
+    -webkit-appearance: none;
+    background: transparent;
+    width: 100px;
+}
+
+input[type=range]:focus {
+    outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffeeaa, var(--gold));
+    cursor: pointer;
+    margin-top: -7px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.8), inset 0 -2px 5px rgba(0,0,0,0.3);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: var(--wood-border);
+    border-radius: 2px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.keyboard {
+    background: #090909;
+    padding: 12px 6px;
+    border-radius: 6px;
+    box-shadow: 
+        inset 0 6px 15px rgba(0,0,0,0.9), 
+        0 2px 0 rgba(255,255,255,0.05);
+    display: flex;
+    position: relative;
+    width: max-content;
+    margin: 0 auto;
+    gap: 2px;
+    z-index: 10;
+    height: 280px;
+}
+
+.key {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 20px;
+    user-select: none;
+    transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.05s ease;
+}
+
+.key .label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0.3;
+    pointer-events: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.white {
+    width: 60px;
+    height: 100%;
+    background: linear-gradient(to bottom, #ffffff 0%, #f4f2e9 80%, var(--ivory-key) 100%);
+    border-radius: 0 0 5px 5px;
+    z-index: 1;
+    box-shadow: 
+        inset 0 1px 2px rgba(255,255,255,0.9),
+        inset 0 -3px 5px rgba(0,0,0,0.1),
+        0 4px 6px rgba(0,0,0,0.4);
+    color: #333;
+}
+
+.white:active, .white.active {
+    background: linear-gradient(to bottom, #eceae0 0%, var(--ivory-key-shadow) 100%);
+    transform: translateY(2px) rotateX(1deg);
+    box-shadow: 
+        inset 0 4px 10px rgba(0,0,0,0.15),
+        0 1px 2px rgba(0,0,0,0.3);
+}
+
+.white.active .label {
+    opacity: 0.6;
+    color: var(--wood-dark);
+}
+
+.black {
+    width: 40px;
+    height: 60%;
+    background: linear-gradient(to bottom, #333 0%, var(--ebony-key) 80%, #050505 100%);
+    border-radius: 0 0 4px 4px;
+    z-index: 2;
+    position: absolute;
+    top: 12px;
+    box-shadow: 
+        inset 0 1px 1px rgba(255,255,255,0.15),
+        inset 0 -2px 4px rgba(0,0,0,0.8),
+        2px 4px 8px rgba(0,0,0,0.7);
+    color: #888;
+}
+
+.black:active, .black.active {
+    background: linear-gradient(to bottom, #1a1a1a 0%, var(--ebony-key-shadow) 100%);
+    transform: translateY(2px) rotateX(2deg);
+    box-shadow: 
+        inset 0 2px 5px rgba(0,0,0,0.8),
+        1px 1px 3px rgba(0,0,0,0.6);
+}
+
+.black.active .label {
+    opacity: 0.8;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+/* Precise black key positioning based on calculations (60px white + 2px gap) */
+.key[data-note="C#4"] { left: 47px; }
+.key[data-note="D#4"] { left: 109px; }
+.key[data-note="F#4"] { left: 233px; }
+.key[data-note="G#4"] { left: 295px; }
+.key[data-note="A#4"] { left: 357px; }
+.key[data-note="C#5"] { left: 481px; }
+.key[data-note="D#5"] { left: 543px; }
+
+.harmonium-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.grille-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: 20px;
+}
+
+.grille {
+    flex: 1;
+    height: 50px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--wood-border),
+        var(--wood-border) 6px,
+        #080402 6px,
+        #080402 12px
+    );
+    border-radius: 4px;
+    box-shadow: 
+        0 2px 0 rgba(255,255,255,0.1),
+        inset 0 5px 10px rgba(0,0,0,0.9);
+}
+
+@media (max-width: 800px) {
+    .harmonium-body {
+        padding: 20px;
+        border-width: 6px;
+    }
+    
+    .harmonium-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .controls-container {
+        position: relative;
+        top: auto;
+        transform: none;
+        margin-top: 20px;
+        display: inline-block;
+    }
+    
+    .keyboard {
+        height: 220px;
+        width: 100%;
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-bottom: 15px;
+    }
+    
+    /* Modify layout so keyboard can scroll inside container */
+    .app-container {
+        width: 100vw;
+        overflow: hidden;
+    }
+}

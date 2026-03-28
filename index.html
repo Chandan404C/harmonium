@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful interactive Harmonium web application with real music synthesis using Web Audio API">
+    <title>Swara | The Virtual Harmonium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="harmonium-body">
+            <div class="harmonium-texture"></div>
+            
+            <div class="harmonium-header">
+                <h1>Swara<span>Harmonium</span></h1>
+                <p>Play using your mouse or keyboard (A-;, W-P)</p>
+                <div class="controls-container">
+                    <div class="volume-control">
+                        <label for="volume">Volume</label>
+                        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.6">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="keyboard">
+                <div class="key white" data-note="C4" data-key="a"><span class="label">A</span></div>
+                <div class="key black" data-note="C#4" data-key="w"><span class="label">W</span></div>
+                <div class="key white" data-note="D4" data-key="s"><span class="label">S</span></div>
+                <div class="key black" data-note="D#4" data-key="e"><span class="label">E</span></div>
+                <div class="key white" data-note="E4" data-key="d"><span class="label">D</span></div>
+                <div class="key white" data-note="F4" data-key="f"><span class="label">F</span></div>
+                <div class="key black" data-note="F#4" data-key="t"><span class="label">T</span></div>
+                <div class="key white" data-note="G4" data-key="g"><span class="label">G</span></div>
+                <div class="key black" data-note="G#4" data-key="y"><span class="label">Y</span></div>
+                <div class="key white" data-note="A4" data-key="h"><span class="label">H</span></div>
+                <div class="key black" data-note="A#4" data-key="u"><span class="label">U</span></div>
+                <div class="key white" data-note="B4" data-key="j"><span class="label">J</span></div>
+                <div class="key white" data-note="C5" data-key="k"><span class="label">K</span></div>
+                <div class="key black" data-note="C#5" data-key="o"><span class="label">O</span></div>
+                <div class="key white" data-note="D5" data-key="l"><span class="label">L</span></div>
+                <div class="key black" data-note="D#5" data-key="p"><span class="label">P</span></div>
+                <div class="key white" data-note="E5" data-key=";"><span class="label">;</span></div>
+            </div>
+
+            <div class="harmonium-footer">
+                <div class="bellows-indicator">
+                    <div class="bellows-pumps"></div>
+                </div>
+                <div class="grille-container">
+                    <div class="grille"></div>
+                    <div class="grille"></div>
+                    <div class="grille"></div>
+                    <div class="grille"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
